@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অক্সফোর্ড ইন্টারন্যাশনাল স্কুল | ভবিষ্যতের কারিগর</title>
+    
+    <!-- গুগল ফন্ট (বাংলা ফন্টের জন্য) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS ভেরিয়েবল এবং রিসেট --- */
+        :root {
+            --primary-color: #003366; /* গাঢ় নীল */
+            --secondary-color: #FFD700; /* সোনালী হলুদ */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-light: #f4f7f6;
+            --font-main: 'Hind Siliguri', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- কমন ক্লাস --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* --- হেডার --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* --- হিরো সেকশন --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.7)), url('https://picsum.photos/seed/schoolbg/1920/1080');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- আমাদের সম্পর্কে --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* --- সুবিধাসমূহ (ফিচারস) --- */
+        .features {
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- নোটিশ বোর্ড --- */
+        .notice-board {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .notice-board .section-title h2 {
+            color: var(--white);
+        }
+
+        .notice-list {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .notice-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+
+        .date-box {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            min-width: 70px;
+        }
+
+        .date-box span {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .notice-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .notice-content p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- গ্যালারি --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- যোগাযোগ --- */
+        .contact {
+            background-color: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- ফুটার --- */
+        footer {
+            background-color: #002244;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- রেসপন্সিভ মিডিয়া কোয়েরি --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- হেডার সেকশন -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <!-- একটি সাধারণ আইকন ব্যবহার করা হয়েছে -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                    অক্সফোর্ড <span>ইন্টারন্যাশনাল</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                    <li><a href="#facilities">সুবিধাসমূহ</a></li>
+                    <li><a href="#notice">নোটিশ</a></li>
+                    <li><a href="#gallery">গ্যালারি</a></li>
+                    <li><a href="#contact">যোগাযোগ</a></li>
+                </ul>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">
+                    &#9776;
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- হিরো সেকশন -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>মেধা ও সৃজনশীলতার বিকাশ ঘটুক এখানে</h1>
+            <p>অক্সফোর্ড ইন্টারন্যাশনাল স্কুলে স্বাগতম। আমরা শিক্ষার্থীদের আধুনিক শিক্ষা ও নৈতিক মূল্যবোধের সমন্বয়ে ভবিষ্যতের নেতৃত্ব তৈরি করছি।</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">ভর্তির আবেদন করুন</a>
+                <a href="#about" class="btn btn-outline">আরও জানুন</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- আমাদের সম্পর্কে সেকশন -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের সম্পর্কে</h2>
+                <p>ঐতিহ্য এবং আধুনিকতার এক অনন্য সংমিশ্রণ</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://picsum.photos/seed/oxfordschool/600/400" alt="স্কুল ভবন">
+                </div>
+                <div class="about-text">
+                    <h3>প্রতিষ্ঠার স্বপ্ন ও লক্ষ্য</h3>
+                    <p>২০০৫ সালে প্রতিষ্ঠিত অক্সফোর্ড ইন্টারন্যাশনাল স্কুল দেশের অন্যতম শীর্ষস্থানীয় শিক্ষাপ্রতিষ্ঠান। আমাদের মূল লক্ষ্য হলো এমন একটি শিক্ষাব্যবস্থা প্রদান করা যা শিক্ষার্থীদের শুধুমাত্র পাঠ্যবইয়ের জ্ঞানে নয়, বরং বাস্তব জীবনের চ্যালেঞ্জ মোকাবেলায় সক্ষম করে তোলে।</p>
+                    <p>আমাদের অভিজ্ঞ শিক্ষকমণ্ডলী এবং আধুনিক পাঠ্যক্রম শিশুদের মেধার সঠিক বিকাশ নিশ্চিত করে। আমরা বিশ্বাস করি প্রতিটি শিশু অনন্য এবং তাদের সেই অনন্যতাকে ফুটিয়ে তোলাই আমাদের দায়িত্ব।</p>
+                    <a href="#contact" class="btn">আরও পড়ুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- সুবিধাসমূহ সেকশন -->
+    <section id="facilities" class="section-padding features">
+        <div class="container">
+            <div class="section-title">
+                <h2>কেন আমাদের বেছে নেবেন?</h2>
+                <p>শিক্ষার্থীদের জন্য আমাদের বিশেষ সুবিধাসমূহ</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box">🎓</div>
+                    <h3>অভিজ্ঞ শিক্ষক</h3>
+                    <p>অত্যন্ত দক্ষ এবং অভিজ্ঞ শিক্ষকমণ্ডলী যারা প্রতিটি শিক্ষার্থীর প্রতি যত্নশীল।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">💻</div>
+                    <h3>কম্পিউটার ল্যাব</h3>
+                    <p>আধুনিক কম্পিউটার ল্যাব এবং তথ্যপ্রযুক্তি শিক্ষার ব্যবস্থা।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">📚</div>
+                    <h3>সমৃদ্ধ লাইব্রেরি</h3>
+                    <p>হাজার হাজার বইয়ের সমৃদ্ধ লাইব্রেরি যা জ্ঞানার্জনের জন্য এক মহড়া।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">⚽</div>
+                    <h3>খেলাধুলা</h3>
+                    <p>শিক্ষার্থীদের শারীরিক বিকাশের জন্য বড় খেলার মাঠ এবং ইনডোর গেমস।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- নোটিশ বোর্ড সেকশন -->
+    <section id="notice" class="section-padding notice-board">
+        <div class="container">
+            <div class="section-title">
+                <h2>নোটিশ বোর্ড</h2>
+                <p>সাম্প্রতিক ঘোষণা ও খবরাখবর</p>
+            </div>
+            <div class="notice-list">
+                <div class="notice-item">
+                    <div class="date-box">
+                        <span>১৫</span> অক্টো
+                    </div>
+                    <div class="notice-content">
+                        <h4>আগামীকাল স্কুল বন্ধ থাকবে</h4>
+                        <p>অনিরুদ্ধ পূজা উপলক্ষে আগামীকাল স্কুলের সকল শ্রেণি কার্যক্রম বন্ধ থাকবে।</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="date-box">
+                        <span>১০</span> অক্টো
+                    </div>
+                    <div class="notice-content">
+                        <h4>বার্ষিক ক্রীড়া প্রতিযোগিতার ফলাফল</h4>
+                        <p>বার্ষিক ক্রীড়া প্রতিযোগিতার ফলাফল প্রকাশিত হয়েছে। বিস্তারিত জানতে অফিসে যোগাযোগ করুন।</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="date-box">
+                        <span>০৫</span> অক্টো
+                    </div>
+                    <div class="notice-content">
+                        <h4>শিক্ষাসফরের বিজ্ঞপ্তি</h4>
+                        <p>ক্লাস থ্রি থেকে ক্লাস ফাইভ পর্যন্ত শিক্ষার্থীদের বিজ্ঞান জাদুঘর ভ্রমণ আগামী ২০শে অক্টোবর।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- গ্যালারি সেকশন -->
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>ফটো গ্যালারি</h2>
+                <p>স্কুলের বিভিন্ন স্মৃতিবিজড়িত মুহূর্ত</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/class1/400/300" alt="ক্লাসরুম">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/sports/400/300" alt="খেলাধুলা">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/library/400/300" alt="লাইব্রেরি">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/science/400/300" alt="বিজ্ঞান মেলা">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/cultural/400/300" alt="সাংস্কৃতিক অনুষ্ঠান">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/award/400/300" alt="পুরস্কার বিতরণ">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- যোগাযোগ সেকশন -->
+    <section id="contact" class="section-padding contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>যোগাযোগ করুন</h2>
+                <p>যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করুন</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>যোগাযোগের ঠিকানা</h3>
+                    <p style="margin-bottom: 20px;">আমরা সবসময় আপনার প্রশ্নের উত্তর দিতে প্রস্তুত। নিচের তথ্যগুলো ব্যবহার করে সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন।</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <strong>ঠিকানা:</strong><br>
+                            বিশালঘর, ত্রিপুরা
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <strong>ফোন:</strong><br>
+                            +৯৭-১২৩৪৫৬৭৮৯০
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div>
+                            <strong>ইমেইল:</strong><br>
+                            info@oxfordinternational.edu
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="admissionForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label>শিক্ষার্থীর নাম</label>
+                            <input type="text" placeholder="আপনার নাম লিখুন" required>
+                        </div>
+                        <div class="form-group">
+                            <label>মোবাইল নম্বর</label>
+                            <input type="tel" placeholder="আপনার মোবাইল নম্বর" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ক্লাস</label>
+                            <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                                <option>প্লে - গ্রুপ</option>
+                                <option>ক্লাস ওয়ান - ফাইভ</option>
+                                <option>ক্লাস সিক্স - টেন</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>বার্তা</label>
+                            <textarea rows="4" placeholder="আপনার প্রশ্ন বা বার্তা লিখুন"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">বার্তা পাঠান</button>
+                    </form>
+                    <p id="formFeedback" style="margin-top: 15px; color: green; display: none; font-weight: bold;">ধন্যবাদ! আপনার বার্তা সফলভাবে পাঠানো হয়েছে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>অক্সফোর্ড ইন্টারন্যাশনাল</h4>
+                    <p style="color: #ccc; font-size: 0.9rem;">ভবিষ্যত গড়ার কারিগর। আমরা শিক্ষা, শৃঙ্খলা এবং মানবিক মূল্যবোধে বিশ্বাস করি।</p>
+                </div>
+                <div class="footer-col">
+                    <h4>দ্রুত লিঙ্ক</h4>
+                    <ul>
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#notice">নোটিশ</a></li>
+                        <li><a href="#contact">ভর্তি তথ্য</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>সোশ্যাল মিডিয়া</h4>
+                    <ul>
+                        <li><a href="#">ফেসবুক পেজ</a></li>
+                        <li><a href="#">ইউটিউব চ্যানেল</a></li>
+                        <li><a href="#">ইনস্টাগ্রাম</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; ২০২৪ অক্সফোর্ড ইন্টারন্যাশনাল স্কুল। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- সাধারণ জাভাস্ক্রিপ্ট (মেনু এবং ফর্ম হ্যান্ডলিংয়ের জন্য) -->
+    <script>
+        // মোবাইল মেনু টগল করার ফাংশন
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // ফর্ম সাবমিট হ্যান্ডলার (নেটিভ এলার্ট এড়ানোর জন্য)
+        function handleFormSubmit(event) {
+            event.preventDefault(); // পেজ রিলোড বন্ধ করা
+            
+            // ফর্ম ডাটা প্রসেসিং এর ভান করা (ডেমো)
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "পাঠানো হচ্ছে...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('formFeedback').style.display = 'block';
+                event.target.reset(); // ফর্ম ক্লিয়ার করা
+                btn.innerText = originalText;
+                btn.disabled = false;
+
+                // ৫ সেকেন্ড পর সাকসেস মেসেজ লুকানো
+                setTimeout(() => {
+                    document.getElementById('formFeedback').style.display = 'none';
+                }, 5000);
+            }, 1500);
+        }
+
+        // লিঙ্কে ক্লিক করলে মোবাইল মেনু বন্ধ হয়ে যাবে
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
